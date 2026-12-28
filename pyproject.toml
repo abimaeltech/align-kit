@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "align-kit"
+version = "0.1.0"
+description = "CPU-verifiable PyTorch preference alignment: DPO, ORPO, SimPO, and KTO."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Abimael Silva" }]
+keywords = ["pytorch", "alignment", "dpo", "orpo", "simpo", "kto", "preference-optimization"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+align-kit = "align_kit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abimaeltech/align-kit"
+Repository = "https://github.com/abimaeltech/align-kit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/align_kit"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/align_kit" = "align_kit"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W", "C4"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["align_kit"]
